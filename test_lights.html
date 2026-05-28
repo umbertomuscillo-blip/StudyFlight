@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://unpkg.com/three"></script>
+    <script src="https://unpkg.com/globe.gl"></script>
+</head>
+<body>
+    <div id="globeViz"></div>
+    <script>
+        try {
+            const globe = Globe()
+                (document.getElementById('globeViz'))
+                .globeImageUrl('//unpkg.com/three-globe/example/img/earth-blue-marble.jpg');
+            
+            setTimeout(() => {
+                console.log("Camera children:", globe.camera().children);
+                console.log("THREE defined:", typeof THREE !== 'undefined');
+            }, 1000);
+        } catch(e) {
+            console.error(e);
+        }
+    </script>
+</body>
+</html>
